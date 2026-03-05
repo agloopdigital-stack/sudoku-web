@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sudoku — Jogo Premium</title>
+  <meta name="description" content="Jogo de Sudoku com níveis de dificuldade, cronômetro, dicas e recordes." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ==================== HOME SCREEN ==================== -->
+  <section id="home-screen">
+
+    <div class="home-logo">
+      <div class="logo-title">SUDOKU</div>
+      <div class="logo-subtitle">Desafie sua mente</div>
+    </div>
+
+    <div class="difficulty-section" style="width:100%">
+      <h2>Escolha a Dificuldade</h2>
+      <div class="diff-buttons">
+
+        <button id="btn-easy" class="diff-btn easy">
+          <span class="diff-icon">🌱</span>
+          <div class="diff-info">
+            <div class="diff-name">Fácil</div>
+            <div class="diff-desc">30–35 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-easy">--:--</span></div>
+        </button>
+
+        <button id="btn-medium" class="diff-btn medium">
+          <span class="diff-icon">🔥</span>
+          <div class="diff-info">
+            <div class="diff-name">Médio</div>
+            <div class="diff-desc">40–46 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-medium">--:--</span></div>
+        </button>
+
+        <button id="btn-hard" class="diff-btn hard">
+          <span class="diff-icon">💀</span>
+          <div class="diff-info">
+            <div class="diff-name">Difícil</div>
+            <div class="diff-desc">50–55 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-hard">--:--</span></div>
+        </button>
+
+        <button id="btn-expert" class="diff-btn expert">
+          <span class="diff-icon">🧠</span>
+          <div class="diff-info">
+            <div class="diff-name">Especialista</div>
+            <div class="diff-desc">56–58 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-expert">--:--</span></div>
+        </button>
+
+        <button id="btn-master" class="diff-btn master">
+          <span class="diff-icon">⚡</span>
+          <div class="diff-info">
+            <div class="diff-name">Mestre</div>
+            <div class="diff-desc">59–61 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-master">--:--</span></div>
+        </button>
+
+        <button id="btn-extreme" class="diff-btn extreme">
+          <span class="diff-icon">☠️</span>
+          <div class="diff-info">
+            <div class="diff-name">Extremo</div>
+            <div class="diff-desc">62–64 células vazias</div>
+          </div>
+          <div class="diff-record">⏱ <span id="record-extreme">--:--</span></div>
+        </button>
+
+      </div>
+    </div>
+
+    <div class="records-panel">
+      <h3>🏆 Melhores Tempos</h3>
+      <div class="records-grid">
+        <div class="record-item">
+          <div class="r-label" style="color:#10b981">Fácil</div>
+          <div class="r-time" id="rec-easy">--:--</div>
+        </div>
+        <div class="record-item">
+          <div class="r-label" style="color:#f59e0b">Médio</div>
+          <div class="r-time" id="rec-medium">--:--</div>
+        </div>
+        <div class="record-item">
+          <div class="r-label" style="color:#ef4444">Difícil</div>
+          <div class="r-time" id="rec-hard">--:--</div>
+        </div>
+        <div class="record-item">
+          <div class="r-label" style="color:#a855f7">Especialista</div>
+          <div class="r-time" id="rec-expert">--:--</div>
+        </div>
+        <div class="record-item">
+          <div class="r-label" style="color:#6366f1">Mestre</div>
+          <div class="r-time" id="rec-master">--:--</div>
+        </div>
+        <div class="record-item">
+          <div class="r-label" style="color:#ec4899">Extremo</div>
+          <div class="r-time" id="rec-extreme">--:--</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== GAME SCREEN ==================== -->
+  <section id="game-screen" class="hidden">
+
+    <!-- top bar -->
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="icon-btn" id="btn-menu" title="Menu">☰</button>
+        <span id="difficulty-label" style="font-size:0.85rem;color:var(--text-muted);font-weight:600"></span>
+      </div>
+      <div class="timer-display" id="timer">00:00</div>
+      <button class="icon-btn" id="btn-sound" title="Som">🔊</button>
+    </div>
+
+    <!-- board -->
+    <div id="board"></div>
+
+    <!-- controls -->
+    <div class="controls">
+
+      <!-- number pad -->
+      <div class="number-pad">
+        <button class="num-btn" data-num="1">1</button>
+        <button class="num-btn" data-num="2">2</button>
+        <button class="num-btn" data-num="3">3</button>
+        <button class="num-btn" data-num="4">4</button>
+        <button class="num-btn" data-num="5">5</button>
+        <button class="num-btn" data-num="6">6</button>
+        <button class="num-btn" data-num="7">7</button>
+        <button class="num-btn" data-num="8">8</button>
+        <button class="num-btn" data-num="9">9</button>
+      </div>
+
+      <!-- actions -->
+      <div class="action-row">
+        <button class="action-btn" id="btn-erase">
+          <span class="a-icon">🗑️</span>
+          <span>Apagar</span>
+        </button>
+        <button class="action-btn" id="btn-pencil">
+          <span class="a-icon">✏️</span>
+          <span>Anotação</span>
+        </button>
+        <button class="action-btn" id="btn-hint">
+          <span class="a-icon">💡</span>
+          <span>Dica (<span id="hints-count">3</span>)</span>
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== VICTORY MODAL ==================== -->
+  <div id="victory-modal">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="modal-card">
+      <span class="modal-emoji">🎉</span>
+      <div class="modal-title">PARABÉNS!</div>
+      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem">Tempo total</div>
+      <div class="modal-time" id="modal-time">00:00</div>
+      <div class="modal-record" id="modal-record"></div>
+      <div class="modal-buttons">
+        <button class="modal-btn secondary" id="btn-home">🏠 Menu</button>
+        <button class="modal-btn primary" id="btn-replay">🔄 Jogar Novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="sudoku.js"></script>
+  <script src="sounds.js"></script>
+  <script src="game.js"></script>
+
+  <script>
+    // Sync the home-screen record boxes with the ones inside difficulty buttons
+    const origInit = Game.init;
+    document.addEventListener('DOMContentLoaded', () => {
+      // After game.js init runs, also populate rec-* ids from localStorage
+      requestAnimationFrame(() => {
+        ['easy', 'medium', 'hard', 'expert', 'master', 'extreme'].forEach(d => {
+          try {
+            const records = JSON.parse(localStorage.getItem('sudoku_records') || '{}');
+            const val = records[d];
+            const fmt = v => {
+              if (v === undefined) return '--:--';
+              const m = Math.floor(v / 60).toString().padStart(2, '0');
+              const s = (v % 60).toString().padStart(2, '0');
+              return m + ':' + s;
+            };
+            const el = document.getElementById('rec-' + d);
+            if (el) el.textContent = fmt(val);
+          } catch (e) { }
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>
